@@ -46,7 +46,9 @@
     box-shadow:0 0 80px rgba(0,0,0,.6);
   }
   @supports not (height:100dvh){ .stage{width:min(100vw, calc(100vh * 9 / 16))} }
-  @media (max-aspect-ratio:3/4){ .stage{width:100vw;box-shadow:none} }
+  /* Phones (iPhone SE up to the largest phones): full screen.
+     Anything wider (iPad mini, tablets, laptops, desktops): centred 9:16 artwork with blurred sides. */
+  @media (max-width:480px){ .stage{width:100vw;box-shadow:none} }
 
   .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
   .shade{
@@ -210,6 +212,18 @@
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before{animation:none!important;opacity:1!important}
+  }
+  /* On the centred frame, size the text and player with the frame so every screen looks the same */
+  @media (min-width:481px){
+    .stage{container-type:inline-size}
+    .tagline{font-size:4.3cqw}
+    .player{width:75cqw;padding:5cqw 5cqw 4cqw;border-radius:4.4cqw}
+    .now{font-size:2.2cqw;margin-bottom:3cqw}
+    .play{width:17cqw;height:17cqw;margin-bottom:4cqw}
+    .play svg{width:6.8cqw;height:6.8cqw}
+    .time{font-size:2.5cqw}
+    .loop-note{font-size:2.8cqw}
+    .credit{font-size:2.2cqw}
   }
 </style>
 </head>
